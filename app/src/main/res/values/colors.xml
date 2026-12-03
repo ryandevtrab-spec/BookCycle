@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="BRANCO_GELO">#F8F9FA</color>
+    <color name="VERDE_ESMERALDA">#2E8B57</color>
+    <color name="CINZA_CLARO">#E9ECEF</color>
+    <color name="CINZA_ESCURO">#333333</color>
+    <color name="AZUL_PETROLEO">#1F4E5F</color>
+    <color name="AMARELO_CLARO">#F4C542</color>
+    <color name="black">#000000</color>
+
+    <color name="ROSA_NEON">#FF007F</color>
+    <color name="ROXO_CIBER">#7000FF</color>
+    <color name="LARANJA_VIBRANTE">#FF512F</color>
+    <color name="vermelho_favorito">#D50000</color>
+    <color name="AMARELO_">#126F67</color>
+</resources>

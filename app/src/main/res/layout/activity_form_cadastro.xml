@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fundo_gradiente"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+            <LinearLayout
+                android:id="@+id/containerFormCadastro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <!-- Título -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:gravity="center"
+                    android:text="Crie sua conta pessoal"
+                    android:textColor="@color/AZUL_PETROLEO"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:gravity="center"
+                    android:text="Preencha todos os campos para a realização do cadastro."
+                    android:textColor="@color/CINZA_ESCURO"
+                    android:textSize="13sp" />
+
+                <!-- Foto de Perfil -->
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/imgFotoPerfil"
+                    android:layout_width="140dp"
+                    android:layout_height="140dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/user"
+                    android:clickable="true"
+                    android:contentDescription="Foto de Perfil"
+                    android:focusable="true"
+                    android:scaleType="centerCrop"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
+                    app:strokeColor="@color/VERDE_ESMERALDA"
+                    app:strokeWidth="2dp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:gravity="center"
+                    android:text="Adicione uma imagem de perfil"
+                    android:textStyle="bold"
+                    android:textColor="@color/CINZA_ESCURO"
+                    android:textSize="13sp" />
+
+                <!-- 1. Nome Completo -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilNomeCompleto"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:boxBackgroundColor="@color/BRANCO_GELO"
+                    android:hint="Nome completo">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/tieNomeCompleto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPersonName"
+                        android:maxLength="150" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- 2. Data de Nascimento -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilDtNasc"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:hint="Data de Nascimento"
+                    app:boxBackgroundColor="@color/BRANCO_GELO"
+                    app:endIconDrawable="@android:drawable/ic_menu_my_calendar"
+                    app:endIconMode="custom">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/tieDtNasc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="false"
+                        android:inputType="none"
+                        android:maxLength="10" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- 3. CPF (maxLength ajustado para 14 por causa da máscara) -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCpf"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:boxBackgroundColor="@color/BRANCO_GELO"
+                    android:layout_marginBottom="8dp"
+                    android:hint="CPF">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/tieCpf"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:maxLength="14" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- 4. Celular (maxLength ajustado para 15 por causa da máscara) -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCelular"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:boxBackgroundColor="@color/BRANCO_GELO"
+                    android:hint="Celular (WhatsApp)">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/tieCelular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="phone"
+                        android:maxLength="15" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- 5. E-mail -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilEmail"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:boxBackgroundColor="@color/BRANCO_GELO"
+                    android:hint="E-mail">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/tieEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textEmailAddress"
+                        android:maxLength="120" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- 6. Confirmação de E-mail -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilConfirmaEmail"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:boxBackgroundColor="@color/BRANCO_GELO"
+                    android:hint="Digite novamente o e-mail">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/tieConfirmaEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textEmailAddress"
+                        android:maxLength="120" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- 7. CEP e Estado (UF) -->
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilGenero"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:boxBackgroundColor="@color/BRANCO_GELO"
+                    android:hint="Gênero">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/autoCompleteTextViewGenero"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilCep"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.2"
+                        android:layout_marginEnd="4dp"
+                        android:layout_marginBottom="8dp"
+                        app:boxBackgroundColor="@color/BRANCO_GELO"
+                        android:hint="CEP">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/tieCep"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:maxLength="9" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilEstado"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.8"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginBottom="8dp"
+                        app:boxBackgroundColor="@color/BRANCO_GELO"
+                        android:hint="Estado">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/tieEstado"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:focusable="false"
+                            android:inputType="none" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+                <!--bairro-->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilBairro"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:boxBackgroundColor="@color/BRANCO_GELO"
+                    android:hint="Bairro">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/tieBairro"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:focusable="false"
+                        android:inputType="none" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <!-- 8. Cidade -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCidade"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:boxBackgroundColor="@color/BRANCO_GELO"
+                    android:hint="Cidade">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/tieCidade"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:focusable="false"
+                        android:inputType="none" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- 9. Endereço (Rua / Logradouro) -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilRua"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:boxBackgroundColor="@color/BRANCO_GELO"
+                    android:hint="Endereço (Rua / Logradouro)">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/tieRua"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:focusable="false"
+                        android:inputType="none" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- 10. Número da Residência -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilNumero"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:boxBackgroundColor="@color/BRANCO_GELO"
+                    android:hint="Número da Residência">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/tieNumero"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:maxLength="10" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="Sua senha deve ser forte (misture letras e números)."
+                    android:textColor="@color/CINZA_ESCURO"
+                    android:textSize="12sp" />
+
+                <!-- 11. Senha -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilSenha"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:boxBackgroundColor="@color/BRANCO_GELO"
+                    android:hint="Senha"
+                    app:passwordToggleEnabled="true">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/tieSenha"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:maxLength="36" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- 12. Confirmação de Senha -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilConfirmarSenha"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:hint="Confirme a senha"
+                    app:boxBackgroundColor="@color/BRANCO_GELO"
+                    app:passwordToggleEnabled="true">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/tieConfirmarSenha"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:maxLength="30" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:gravity="center"
+                    android:text="Ao criar a conta, declaro que li e aceito os Termos de Uso e Políticas de Privacidade."
+                    android:textColor="@color/CINZA_ESCURO"
+                    android:textSize="12sp" />
+
+                <!-- Botão Criar Conta Verde Esmeralda -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCadastrar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="12dp"
+                    android:text="CRIAR CONTA"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="@color/VERDE_ESMERALDA"
+                    android:textColor="@color/BRANCO_GELO" />
+
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+    <FrameLayout
+        android:id="@+id/layoutCarregamento"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="10dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ProgressBar
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/BRANCO_GELO" />
+
+    </FrameLayout>
+</FrameLayout>

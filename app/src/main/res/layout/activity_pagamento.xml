@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NÍVEL 0: RAIZ (mesmo padrão da activity_criar_pedido) -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fundo_gradiente"
+    android:fitsSystemWindows="true"
+    tools:context=".activity.PagamentoActivity">
+
+    <!-- NÍVEL 1: Container Principal (Barra Superior Fixa + Conteúdo Rolável) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:layout_marginBottom="70dp"> <!-- Margem para não ficar atrás do menu inferior -->
+
+        <!-- NÍVEL 2: BARRA SUPERIOR (FIXA) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:orientation="horizontal"
+            android:layout_marginTop="20dp"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:background="@android:color/transparent">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/ivVoltar"
+                android:padding="6dp">
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_voltar"
+                    app:tint="@color/AZUL_PETROLEO" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Pagamento"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/AZUL_PETROLEO"/>
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/sivNotificacao"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_notificacao"/>
+        </LinearLayout>
+
+        <!-- NÍVEL 2: ScrollView (rolagem APENAS no conteúdo) -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <!-- NÍVEL 3: Container do conteúdo -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="32dp">
+
+
+
+
+                <!--______________________________FORMA DE PAGAMENTO______________________________-->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:text="Forma de pagamento"
+                    android:textColor="@color/AZUL_PETROLEO"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <!-- Opção escolhida = contorno VERDE_ESMERALDA (trocar o strokeColor na Activity ao tocar). Não escolhidas = #E0E0E0 -->
+                <!-- Opção: Pix (escolhida por padrão) -->
+                <!-- Opção: Pix (inicia desmarcado e com a chave oculta) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardPix"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/BRANCO_GELO"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="#E0E0E0"
+                    app:strokeWidth="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Pix"
+                            android:textColor="@color/black"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <!-- ÁREA EXPANSÍVEL DA CHAVE PIX -->
+                        <LinearLayout
+                            android:id="@+id/layoutAreaPix"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/borda"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="10dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:id="@+id/tvChavePix"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:text="00020126580014br.gov.bcb.pix0136bookcycle-pagamentos"
+                                android:textColor="@color/AZUL_PETROLEO"
+                                android:textIsSelectable="true"
+                                android:textSize="13sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnCopiarPix"
+                                style="@style/Widget.MaterialComponents.Button.TextButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:minWidth="0dp"
+                                android:paddingHorizontal="8dp"
+                                android:text="Copiar"
+                                android:textColor="@color/VERDE_ESMERALDA"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Opção: Cartão de crédito (com área expansível de parcelas) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardCartao"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/BRANCO_GELO"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="#E0E0E0"
+                    app:strokeWidth="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Cartão de crédito"
+                            android:textColor="@color/black"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <!-- ÁREA EXPANSÍVEL DE PARCELAS -->
+                        <LinearLayout
+                            android:id="@+id/layoutAreaCartao"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="6dp"
+                                android:text="Número de parcelas"
+                                android:textColor="@color/AZUL_PETROLEO"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/borda"
+                                android:paddingHorizontal="8dp"
+                                android:paddingVertical="4dp">
+
+                                <Spinner
+                                    android:id="@+id/spinnerParcelas"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="44dp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <!--______________________________TOTAL______________________________-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp"
+                    android:background="@drawable/borda"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Total"
+                        android:textColor="@color/black"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvTotal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="R$ 0,00"
+                        android:textColor="@color/VERDE_ESMERALDA"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Botão Confirmar (mesmo do btnConfirmar da tela de pedido) -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnConfirmarPagamento"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:text="Confirmar Pagamento"
+                    android:textAllCaps="true"
+                    android:textColor="@android:color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/VERDE_ESMERALDA"
+                    app:cornerRadius="32dp" />
+
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+    <!-- FIM DO CONTEÚDO PRINCIPAL -->
+
+    <!-- NÍVEL 1: MENU INFERIOR -->
+    <LinearLayout
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:orientation="horizontal"
+        android:weightSum="3"
+        android:background="@color/BRANCO_GELO"
+        android:elevation="8dp"
+        android:layout_gravity="bottom">
+
+        <!-- item_inicio -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+            <ImageView
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:id="@+id/ivInicio"
+                android:src="@drawable/ic_inicio"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Início"
+                android:textColor="@color/AZUL_PETROLEO"
+                android:textStyle="bold"
+                android:gravity="center"/>
+        </LinearLayout>
+
+        <!-- item_vender -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+            <ImageView
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:id="@+id/ivVender"
+                android:src="@drawable/ic_vender"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Vender"
+                android:textColor="@color/AZUL_PETROLEO"
+                android:gravity="center"/>
+        </LinearLayout>
+
+        <!-- item_perfil -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+            <ImageView
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:id="@+id/ivPerfil"
+                android:src="@drawable/ic_perfil"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Perfil"
+                android:textColor="@color/AZUL_PETROLEO"
+                android:gravity="center"/>
+        </LinearLayout>
+    </LinearLayout>
+    <!-- FIM DO MENU INFERIOR -->
+
+    <!-- NÍVEL 1: OVERLAY DE CARREGAMENTO (fica por cima de tudo) -->
+    <FrameLayout
+        android:id="@+id/layoutCarregamento"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="10dp"
+        android:visibility="gone"
+        tools:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/BRANCO_GELO" />
+
+    </FrameLayout>
+
+</FrameLayout>

@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NÍVEL 0: RAIZ -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fundo_gradiente"
+    android:fitsSystemWindows="true"
+    tools:context=".activity.ChamadoActivity">
+
+    <!-- NÍVEL 1: Container Principal -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:layout_marginBottom="70dp"> <!-- Margem do menu inferior -->
+
+        <!-- NÍVEL 2: BARRA SUPERIOR (FIXA) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:orientation="horizontal"
+            android:layout_marginTop="20dp"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:background="@android:color/transparent">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/ivVoltar"
+                android:padding="6dp"
+                android:clickable="true"
+                android:focusable="true">
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_voltar"
+                    app:tint="@color/AZUL_PETROLEO" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Abrir Chamado"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/AZUL_PETROLEO"/>
+
+            <!-- Espaçador invisível para centralizar o texto (compensa o botão voltar) -->
+            <View
+                android:layout_width="36dp"
+                android:layout_height="24dp"/>
+        </LinearLayout>
+
+        <!-- NÍVEL 2: ScrollView (rolagem APENAS no conteúdo) -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <!-- NÍVEL 3: Container do conteúdo -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="32dp">
+
+                <!--______________________________TIPO DE PROBLEMA (SPINNER)______________________________-->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="Sobre o que você quer falar?"
+                    android:textColor="@color/AZUL_PETROLEO"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                        android:id="@+id/tilEstado"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:hint="Selecione o problema"
+                        app:boxBackgroundColor="@color/BRANCO_GELO">
+                        <AutoCompleteTextView
+                            android:id="@+id/autoCompleteTextView"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="none" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+
+
+                <!--______________________________DESCRIÇÃO______________________________-->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="Detalhe o problema"
+                    android:textColor="@color/AZUL_PETROLEO"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etDescricaoChamado"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minLines="5"
+                    android:maxLines="8"
+                    android:gravity="top|start"
+                    android:hint="Explique o que aconteceu da forma mais detalhada possível..."
+                    android:textColorHint="#9E9E9E"
+                    android:textColor="@color/black"
+                    android:textSize="14sp"
+                    android:padding="12dp"
+                    android:background="@drawable/borda"
+                    android:layout_marginBottom="24dp" />
+
+                <!--______________________________ANEXOS (FOTOS)______________________________-->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Anexar Imagens (Opcional)"
+                    android:textColor="@color/AZUL_PETROLEO"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:text="Você pode enviar prints ou fotos para ajudar a entender o caso."
+                    android:textColor="@color/BRANCO_GELO"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="32dp">
+
+                    <!-- Botão para abrir galeria/câmera -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardAdicionarFoto"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_marginEnd="12dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="@color/BRANCO_GELO"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="@color/AZUL_PETROLEO"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <!-- Usando um '+' genérico em texto ou coloque um ic_camera se tiver -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="+"
+                                android:textSize="32sp"
+                                android:textColor="@color/AZUL_PETROLEO"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Foto"
+                                android:textSize="12sp"
+                                android:textColor="@color/AZUL_PETROLEO" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Lista horizontal onde as fotos selecionadas vão aparecer -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvFotosAnexadas"
+                        android:layout_width="wrap_content"
+                        android:layout_height="250dp"
+                        android:layout_marginBottom="12dp"
+                        android:background="@drawable/borda"
+                        android:nestedScrollingEnabled="false"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:listitem="@layout/item_imagens_livro" /> <!-- Você precisará criar esse layoutzinho pra cada foto -->
+
+                </LinearLayout>
+
+                <!-- Espaçador flexível para jogar o botão pro final caso a tela seja grande -->
+                <Space
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <!--______________________________BOTÃO ENVIAR______________________________-->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEnviarChamado"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:text="Enviar Chamado"
+                    android:textAllCaps="true"
+                    android:textColor="@android:color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/VERDE_ESMERALDA"
+                    app:cornerRadius="32dp" />
+
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+    <!-- FIM DO CONTEÚDO PRINCIPAL -->
+
+    <!-- NÍVEL 1: MENU INFERIOR -->
+    <LinearLayout
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:orientation="horizontal"
+        android:weightSum="3"
+        android:background="@color/BRANCO_GELO"
+        android:elevation="8dp"
+        android:layout_gravity="bottom">
+
+        <!-- item_inicio -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+            <ImageView
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:id="@+id/ivInicio"
+                android:src="@drawable/ic_inicio"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Início"
+                android:textColor="@color/AZUL_PETROLEO"
+                android:textStyle="bold"
+                android:gravity="center"/>
+        </LinearLayout>
+
+        <!-- item_vender -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+            <ImageView
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:id="@+id/ivVender"
+                android:src="@drawable/ic_vender"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Vender"
+                android:textColor="@color/AZUL_PETROLEO"
+                android:gravity="center"/>
+        </LinearLayout>
+
+        <!-- item_perfil -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+            <ImageView
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:id="@+id/ivPerfil"
+                android:src="@drawable/ic_perfil"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Perfil"
+                android:textColor="@color/AZUL_PETROLEO"
+                android:gravity="center"/>
+        </LinearLayout>
+    </LinearLayout>
+    <!-- FIM DO MENU INFERIOR -->
+
+    <!-- NÍVEL 1: OVERLAY DE CARREGAMENTO -->
+    <FrameLayout
+        android:id="@+id/layoutCarregamento"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="10dp"
+        android:visibility="gone"
+        tools:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/BRANCO_GELO" />
+
+    </FrameLayout>
+
+</FrameLayout>

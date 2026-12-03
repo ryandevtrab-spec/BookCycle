@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/fundo_gradiente"
+    tools:context=".activity.DetalheLivroActivity">
+
+    <!--______________________________CABEÇALHO______________________________-->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:orientation="horizontal"
+        android:layout_marginTop="20dp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:background="@android:color/transparent">
+
+        <!-- Ícone de Voltar (Opcional, mas comum em telas de detalhe) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/ivVoltar"
+            android:padding="6dp">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_voltar"
+                app:tint="@color/AZUL_PETROLEO" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Detalhes"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/AZUL_PETROLEO"/>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="6dp">
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/sivFavorito"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_favorito"
+                app:tint="@color/vermelho_favorito"/>
+
+        </LinearLayout>
+    </LinearLayout>
+
+    <!--______________________________CONTEÚDO ROLÁVEL______________________________-->
+    <!-- O height="0dp" e weight="1" fazem ele ocupar o centro da tela, empurrando o rodapé -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="16dp">
+
+            <!--______________________________IMAGENS (Carrossel)______________________________-->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="350dp"
+                android:layout_marginBottom="24dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:strokeWidth="0dp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvLivro"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:nestedScrollingEnabled="false"
+                    android:orientation="horizontal"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:listitem="@layout/item_imagem" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!--______________________________INFORMAÇÕES PRINCIPAIS______________________________-->
+            <TextView
+                android:id="@+id/tvTitulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="24sp"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                tools:text="O Senhor dos Anéis: A Sociedade do Anel"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/tvAutor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textColor="@color/CINZA_ESCURO"
+                tools:text="por J.R.R. Tolkien"
+                android:layout_marginBottom="16dp"/>
+
+            <!--____________________________PREÇO_____________________________-->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="2">
+                <TextView
+                    android:id="@+id/tvPreco"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/VERDE_ESMERALDA"
+                    tools:text="R$ 45,90"
+                    android:paddingEnd="50dp"
+                    android:layout_marginBottom="24dp"/>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnApagar"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="APAGAR LIVRO"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="28dp"
+                    android:visibility="invisible"
+                    app:backgroundTint="@color/vermelho_favorito"
+                    android:textColor="@color/BRANCO_GELO"/>
+            </LinearLayout>
+
+            <!--________________________GÊNERO E SINOPSE (Card)___________________________-->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sinopse / Gênero"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:textColor="@color/AZUL_PETROLEO"
+                android:layout_marginBottom="12dp"/>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/BRANCO_GELO"
+                app:strokeColor="#E0E0E0"
+                app:strokeWidth="1dp"
+                android:layout_marginBottom="24dp">
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:padding="16dp"
+                    android:nestedScrollingEnabled="true">
+
+                    <TextView
+                        android:id="@+id/tvGenero"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="16sp"
+                        android:lineSpacingExtra="4dp"
+                        android:textColor="@color/black"
+                        tools:text="Fantasia Épica. Aventura. Numa cidadezinha pacata, um jovem herda um anel misterioso..." />
+                </ScrollView>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!--______________________________VENDEDOR (List Item Style)________________________-->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Vendedor"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:textColor="@color/AZUL_PETROLEO"
+                android:layout_marginBottom="12dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:id="@+id/item_vendedor"
+                android:paddingVertical="8dp"
+                android:background="@drawable/borda"
+                android:layout_marginBottom="32dp">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/sivFoto"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center"
+                    app:shapeAppearance="@style/ImagemCircular"
+                    app:strokeColor="@color/black"
+                    app:strokeWidth="3dp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="16dp">
+
+                    <TextView
+                        android:id="@+id/tvNome"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Livraria do João"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/black"/>
+
+                    <TextView
+                        android:id="@+id/tvEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="joao@livraria.com"
+                        android:textSize="14sp"
+                        android:textColor="@color/CINZA_ESCURO"/>
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_seta_direita"
+                    app:tint="@color/CINZA_ESCURO"
+                    android:id="@+id/ivPerfilVendedor"/>
+
+            </LinearLayout>
+
+            <!--______________________________BOTÃO AÇÃO________________________-->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPedido"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Fazer Pedido"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:cornerRadius="28dp"
+                app:backgroundTint="@color/VERDE_ESMERALDA"
+                android:textColor="@color/BRANCO_GELO"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!--_________________________BARRA_RODAPÉ (BottomNavigationView)___________________________________-->
+    <LinearLayout
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:weightSum="3"
+        android:background="@color/BRANCO_GELO"
+        android:elevation="8dp">
+
+        <!-- item_inicio -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+            <ImageView
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:id="@+id/ivInicio"
+                android:src="@drawable/ic_inicio"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Início"
+                android:textColor="@color/AZUL_PETROLEO"
+                android:textStyle="bold"
+                android:gravity="center"/>
+        </LinearLayout>
+
+        <!-- item_vender -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+            <ImageView
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:id="@+id/ivVender"
+                android:src="@drawable/ic_vender"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Vender"
+                android:textColor="@color/AZUL_PETROLEO"
+                android:gravity="center"/>
+        </LinearLayout>
+
+        <!-- item_perfil -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+            <ImageView
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:id="@+id/ivPerfil"
+                android:src="@drawable/ic_perfil"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Perfil"
+                android:textColor="@color/AZUL_PETROLEO"
+                android:gravity="center"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">BookCycle</string>
+    <string name="str_Label_nome">Titulo</string>
+    <string name="str_Label_autor">Autor:</string>
+    <string name="str_Label_Genero">Descrição:</string>
+    <string name="str_Label_preco">Preço:</string>
+    <string name="str_pedido">FAZER PEDIDO</string>
+    <string name="str_pesquisa">pesquisar</string>
+    <string name="sts_Cadastro">Criar conta</string>
+    <string name="str_Entrar">E N T R A R</string>
+    <string name="str_Senha">senha</string>
+    <string name="str_login">email</string>
+    <string name="msg_erro_campo_ogb">preencha este campo</string>
+    <string name="msg_erro_campo_obg">preencha este campo</string>
+    <string name="msg_erro_permissao_negado">Permissão negada</string>
+    <string name="str_label_descricao">Descrição:</string>
+    <string name="str_Label_valor">Valor</string>
+    <string name="str_Label_marca">Marca:</string>
+    <string name="ler">LER NOVAMENTE</string>
+</resources>

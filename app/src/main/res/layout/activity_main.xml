@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fundo_gradiente">
+
+    <!-- CONTEÚDO PRINCIPAL (Tudo exceto o rodapé) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingTop="30dp"
+        android:layout_marginBottom="70dp"> <!-- Ajustado para 70dp exatos do menu -->
+
+        <!-- CABEÇALHO: Saudação e Notificação -->
+        <!-- CABEÇALHO: Saudação e Notificação -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="10dp"
+            android:paddingBottom="10dp"> <!-- Adicionado espaço inferior para respirar -->
+
+            <TextView
+                android:id="@+id/tvCliente"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Olá, cliente!!"
+                android:textColor="@color/AZUL_PETROLEO"
+                android:textStyle="bold"
+                android:textSize="20sp"/> <!-- Aumentado de 14sp para 20sp -->
+
+            <ImageView
+                android:id="@+id/ivNoteficacoes"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_notificacao"
+                 android:padding="6dp"/>
+        </LinearLayout>
+        <!--_________________________________________________________-->
+        <!--_________________________________________________________-->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Encontre o seu próximo livro"
+            android:textColor="@color/AZUL_PETROLEO"
+            android:textStyle="bold"
+            android:paddingHorizontal="10dp"
+            android:paddingTop="15dp"
+            android:paddingBottom="5dp"
+            android:textSize="14sp"/>
+
+        <!-- BARRA DE PESQUISA -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="10dp"
+            android:layout_marginBottom="15dp">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilPesquisa"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:hint="@string/str_pesquisa"
+                app:boxBackgroundColor="@color/BRANCO_GELO"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/tiePesquisa"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLength="80"
+                    android:inputType="text"/>
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Button
+                android:id="@+id/btnPesquisar"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                app:backgroundTint="@color/VERDE_ESMERALDA"
+                app:icon="@drawable/ic_pesquisa"
+                app:iconGravity="textStart" />
+        </LinearLayout>
+
+        <!--_________________________________________________________-->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Categorias"
+            android:textColor="@color/AZUL_PETROLEO"
+            android:textStyle="bold"
+            android:paddingHorizontal="10dp"
+            android:paddingBottom="5dp"
+            android:textSize="19sp"/>
+
+
+        <!-- CARROSSEL DE CATEGORIAS -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:paddingHorizontal="5dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!-- As categorias permanecem iguais, apenas com padding ajustado -->
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" android:padding="8dp">
+                    <ImageView android:id="@+id/ivFantasia" android:layout_width="45dp" android:layout_height="45dp" android:src="@drawable/genero_fantasia" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="fantasia" android:textColor="@color/black" android:textStyle="italic" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" android:padding="8dp">
+                    <ImageView android:id="@+id/ivAventura" android:layout_width="45dp" android:layout_height="45dp" android:src="@drawable/genero_aventura" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="aventura" android:textColor="@color/black" android:textStyle="italic" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" android:padding="8dp">
+                    <ImageView android:id="@+id/ivCiencia" android:layout_width="45dp" android:layout_height="45dp" android:src="@drawable/genero_ciencia" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ciência" android:textColor="@color/black" android:textStyle="italic" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:padding="8dp">
+                    <ImageView android:id="@+id/ivRomance" android:layout_width="45dp" android:layout_height="45dp" android:src="@drawable/genero_romance" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/black" android:text="romance" android:textStyle="italic" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:padding="8dp">
+                    <ImageView android:id="@+id/ivSuspense" android:layout_width="45dp" android:layout_height="45dp" android:src="@drawable/genero_suspense" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/black" android:text="suspense" android:textStyle="italic" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:padding="8dp">
+                    <ImageView android:id="@+id/ivTerror" android:layout_width="45dp" android:layout_height="45dp" android:src="@drawable/genero_terror" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/black" android:text="terror" android:textStyle="italic" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:padding="8dp">
+                    <ImageView android:id="@+id/ivPoesia" android:layout_width="45dp" android:layout_height="45dp" android:src="@drawable/genero_poesia" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/black" android:text="poesia" android:textStyle="italic" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:padding="8dp">
+                    <ImageView android:id="@+id/ivBiografia" android:layout_width="45dp" android:layout_height="45dp" android:src="@drawable/genero_biografia" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/black" android:text="biografia" android:textStyle="italic" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" android:padding="8dp">
+                    <ImageView android:id="@+id/ivHistoria" android:layout_width="45dp" android:layout_height="45dp" android:src="@drawable/genero_historia" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/black" android:text="história" android:textStyle="italic" />
+                </LinearLayout>
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- RECYCLERVIEW: Ocupa o restante da tela -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvLivro"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_livro"
+            android:layout_marginTop="10dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_livro" />
+
+    </LinearLayout>
+
+    <!--_________________________BARRA_RODAPÉ___________________________________-->
+    <LinearLayout
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:weightSum="3"
+        android:background="@color/BRANCO_GELO"
+        android:elevation="8dp">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <ImageView android:layout_width="45dp" android:layout_height="45dp" android:id="@+id/ivInicio" android:src="@drawable/ic_inicio"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Início" android:textColor="@color/AZUL_PETROLEO" android:textStyle="bold" android:gravity="center"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <ImageView android:layout_width="45dp" android:layout_height="45dp" android:id="@+id/ivVender" android:src="@drawable/ic_vender"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vender" android:textColor="@color/AZUL_PETROLEO" android:gravity="center"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <ImageView android:layout_width="45dp" android:layout_height="45dp" android:id="@+id/ivPerfil" android:src="@drawable/ic_perfil"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Perfil" android:textColor="@color/AZUL_PETROLEO" android:gravity="center"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- TELA DE CARREGAMENTO -->
+    <FrameLayout
+        android:id="@+id/layoutCarregamento"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="10dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ProgressBar
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/BRANCO_GELO" />
+    </FrameLayout>
+</FrameLayout>
